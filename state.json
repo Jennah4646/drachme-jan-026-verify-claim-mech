@@ -1,0 +1,87 @@
+{
+  "steps": {
+    "create": {
+      "tx": "0x46805d87efc53542180655db060da7ea0fab4bbcb574df790d95965e207eec15",
+      "gasUsed": "609857",
+      "costWei": "3662055273273",
+      "status": "success"
+    },
+    "activate": {
+      "tx": "0xac8528d21caae8b725df8d18bbecced613cd498ff2013fd01a40136bcf6aaf99",
+      "gasUsed": "62030",
+      "costWei": "374071283948",
+      "status": "success"
+    },
+    "whitelistOperator": {
+      "tx": "0x5e4fd383db25dd7ab3fbe7e5d309bccefcfbf87a1462d5296ebf457e0e0a0632",
+      "gasUsed": "78187",
+      "costWei": "471441079312",
+      "status": "success"
+    },
+    "registerAgents": {
+      "tx": "0x376983d1e112168d3251088ccac26e813aa1eba577ebb34aae48fb57e952942f",
+      "gasUsed": "236510",
+      "costWei": "1422591436245",
+      "status": "success"
+    },
+    "fundAgent": {
+      "tx": "0x739b119357959372997c3144fbd4976d8c493b5a7b74d8377eb3f0fcc33a6065",
+      "gasUsed": "21000",
+      "costWei": "8127870267451",
+      "status": "success"
+    },
+    "deploy": {
+      "tx": "0x87791aa9ccc0b270554dbdbaeb9f790bbcdc5731cd31857deab9399f344e0960",
+      "gasUsed": "360454",
+      "costWei": "2164594267451",
+      "status": "success"
+    },
+    "mechCreate": {
+      "tx": "0x1029fe1ae876cfd80c6aefd9c5f728917575a13a586cbc5d911f55a276aaa6ba",
+      "gasUsed": "2873192",
+      "costWei": "17241301129380",
+      "status": "success"
+    }
+  },
+  "spentWei": "30797415717522",
+  "configHash": "0x84aa9d784f16788afe5b382cc3727653fd1b384052300be24ed63223e208b491",
+  "serviceId": 790,
+  "agentInstance": "0xF8Ce7ea78c68A0935cda4A182C23Ec7C9be1caa4",
+  "multisig": "0x67Fea089D931aBe551641a3e3A2B1d06A5f6deB6",
+  "serviceState": 4,
+  "fundAgentAmountWei": "8000000000000",
+  "mech": "0x49c00E75fC9908fc36FF2D182536CCc6AE29eCF9",
+  "probe": {
+    "requestTx": "0x0e7401b0500904f670f19deb6f9a7239b1ddb832a8bb3e3cabcba4f18236f876",
+    "requestId": "0x6cb7627596feb5938aba3f4b31bc73a15c990ca6f5082189d50a608a4e1a8122",
+    "requestCostWei": "3295683663082",
+    "deliveryTx": "0x07fefb2ae3f991286463e88bc0b8d63b54d90c997d30426e45c74f4af632a36b",
+    "deliveryCostWei": "2037807317380",
+    "delivery": {
+      "tool": "verify-claim",
+      "requestId": "0x6cb7627596feb5938aba3f4b31bc73a15c990ca6f5082189d50a608a4e1a8122",
+      "pointer": {
+        "address": "0x09B8a527BB6a9F1bee5f5334ACD849011e9067BF",
+        "contract": null,
+        "counterparty": null,
+        "chain": "base"
+      },
+      "verifierUrl": "https://api.timotheia.com/api/v1/verify?address=0x09B8a527BB6a9F1bee5f5334ACD849011e9067BF&chain=base",
+      "result": {
+        "address": "0x09B8a527BB6a9F1bee5f5334ACD849011e9067BF",
+        "chain": "base",
+        "official": true,
+        "answer": "official",
+        "role": "escrow",
+        "label": "Escrow (delivery_vs_payment), v5",
+        "generation": "current",
+        "fundable": true,
+        "acceptsNewDeals": true,
+        "explorerUrl": "https://basescan.org/address/0x09B8a527BB6a9F1bee5f5334ACD849011e9067BF"
+      },
+      "signer": "0x981bDAA69FE954BbEAeca272A02Cf2144C82FE85",
+      "signature": "0xe562adc057fa5f8c3e2fd85362b96ce2356f11a7796a92f8eb24912c5c9f6ee406008c819fed1d06bc6ac305ef77520aeea213802d4c51767c098553696ce20d1c",
+      "signedAt": "2026-12-21T18:10:06.608Z"
+    }
+  }
+}
