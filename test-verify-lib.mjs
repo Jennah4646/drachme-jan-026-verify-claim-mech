@@ -81,3 +81,16 @@ await aok('HTTP error JSON handled', async () => {
 });
 
 console.log(`\n${n} tests passed`);
+
+// Round 3: canonical core + EIP-191 signature recovery (throwaway test key).
+import { canonicalCore } from './verify-lib.mjs';
+import { privateKeyToAccount } from 'viem/accounts';
+import { recoverMessageAddress } from 'viem';
+await aok('canonical core order + signature recovers to signer', async () => {
+  const core = canonicalCore({ requestId: '0xabc', pointer: { address: ESCROW, chain: 'base' }, verifierUrl: 'https://x', result: { official: true } });
+  assert.deepEqual(Object.keys(core), ['tool', 'requestId', 'pointer', 'verifierUrl', 'result']);
+  const acct = privateKeyToAccount('0x0000000000000000000000000000000000000000000000000000000000000001');
+  const sig = await acct.signMessage({ message: JSON.stringify(core) });
+  assert.equal(await recoverMessageAddress({ message: JSON.stringify(core), signature: sig }), acct.address);
+});
+console.log(`round3 total ${n} tests passed`);

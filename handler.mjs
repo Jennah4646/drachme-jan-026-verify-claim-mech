@@ -3,9 +3,9 @@
 // Timotheia public verifier, signs the result, delivers via the service Safe.
 // Restart: see LOG.md / README.md in this directory.
 import { readFileSync, writeFileSync, existsSync, appendFileSync } from 'node:fs';
-import { encodeFunctionData, keccak256, toBytes, hexToBytes, bytesToHex, hashTypedData } from 'viem';
-import { publicClient, walletClient, loadAccount, loadState, mechAbi, safeAbi, WALLET } from './common.mjs';
-import { decodePointerText, verifyPointer, scanRanges, backoffMs } from './verify-lib.mjs';
+import { encodeFunctionData, toBytes, hexToBytes, bytesToHex, createWalletClient, http } from 'viem';
+import { publicClient, loadAccount, loadState, mechAbi, safeAbi, WALLET, RPC } from './common.mjs';
+import { decodePointerText, verifyPointer, scanRanges, backoffMs, canonicalCore } from './verify-lib.mjs';
 
 const state = loadState();
 if (!state.mech || !state.multisig) { console.error('state.json missing mech/multisig; run register.mjs first'); process.exit(1); }
@@ -13,9 +13,7 @@ const MECH = state.mech, MULTISIG = state.multisig;
 const account = loadAccount(); // operator wallet: signs the result
 // Agent instance EOA: Safe owner, signs + sends delivery tx (needs gas)
 import { privateKeyToAccount } from 'viem/accounts';
-import { createWalletClient, http } from 'viem';
 import { base } from 'viem/chains';
-import { RPC } from './common.mjs';
 const agentKey = JSON.parse(readFileSync(new URL('./agent-instance.json', import.meta.url), 'utf8'));
 const agentAccount = privateKeyToAccount(agentKey.privateKey);
 const wallet = createWalletClient({ account: agentAccount, chain: base, transport: http(RPC) });
@@ -86,7 +84,7 @@ async function processOne(requestId) {
   if (!dataHex) { log('no request data found for', requestId); return false; }
   const pointer = await decodePointer(dataHex);
   const { verifierUrl, result } = await verify(pointer);
-  const core = { tool: 'verify-claim', requestId, pointer: { address: pointer.address, contract: pointer.contract, counterparty: pointer.counterparty, chain: pointer.chain }, verifierUrl, result };
+  const core = canonicalCore({ requestId, pointer, verifierUrl, result });
   const signature = await account.signMessage({ message: JSON.stringify(core) });
   const delivery = { ...core, signer: WALLET, signature, signedAt: new Date().toISOString() };
   const deliveryHex = bytesToHex(toBytes(JSON.stringify(delivery)));

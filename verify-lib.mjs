@@ -89,3 +89,13 @@ export function scanRanges(headBlock, maxBlocks = 2000000n, chunk = 10000n) {
 export function backoffMs(failures) {
   return Math.min(15000 * 2 ** Math.max(0, failures - 1), 15 * 60 * 1000);
 }
+
+// Canonical signed core: exactly the fields the EIP-191 signature covers,
+// in fixed order, so a reviewer can reconstruct and recover the signer.
+export function canonicalCore({ requestId, pointer, verifierUrl, result }) {
+  return {
+    tool: 'verify-claim', requestId,
+    pointer: { address: pointer.address ?? null, contract: pointer.contract ?? null, counterparty: pointer.counterparty ?? null, chain: pointer.chain },
+    verifierUrl, result,
+  };
+}
