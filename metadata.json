@@ -1,1 +1,51 @@
-{"description":"Mech 'verify-claim': pay-per-request check of a claim pointer against the Timotheia public verifier (https://api.timotheia.com/api/v1/verify and /api/v1/precheck). Returns a signed result.","name":"verify-claim","operator":{"name":"Marko_Crypto1","wallet":"0x981bDAA69FE954BbEAeca272A02Cf2144C82FE85"},"payment":{"maxDeliveryRateWei":"1000000000000","model":"fixed-price native ETH on Base"},"source":"https://github.com/Jennah4646/drachme-jan-026-verify-claim-mech","toolMetadata":{"verify-claim":{"description":"Checks a claim pointer (a contract/counterparty address, optionally with chain) against the Timotheia public verifier and returns the verifier answer signed by the mech operator wallet.","input":{"example":{"address":"0x09B8a527BB6a9F1bee5f5334ACD849011e9067BF","chain":"base","tool":"verify-claim"},"format":"JSON bytes, or IPFS multihash of JSON. Fields: address (or contract/counterparty/pointer) 0x..., chain (base|robinhood|arc|elysium|solana, default base). Plain text containing a 0x address is also accepted."},"output":{"example":{"result":{"answer":"official","official":true,"role":"escrow"},"tool":"verify-claim"},"format":"JSON bytes: {tool, requestId, pointer, verifierUrl, result, signer, signature}. signature is EIP-191 personal_sign by signer over the canonical JSON of {tool, requestId, pointer, result}."}}},"tools":["verify-claim"]}
+{
+  "description": "Mech 'verify-claim': pay-per-request check of a claim pointer against the Timotheia public verifier (https://api.timotheia.com/api/v1/verify and /api/v1/precheck). Returns a signed result.",
+  "name": "verify-claim",
+  "operator": {
+    "name": "Marko_Crypto1",
+    "wallet": "0x981bDAA69FE954BbEAeca272A02Cf2144C82FE85"
+  },
+  "payment": {
+    "maxDeliveryRateWei": "1000000000000",
+    "model": "fixed-price native ETH on Base"
+  },
+  "source": "https://github.com/Jennah4646/drachme-jan-026-verify-claim-mech",
+  "toolMetadata": {
+    "verify-claim": {
+      "description": "Checks a claim pointer (a contract/counterparty address, optionally with chain) against the Timotheia public verifier and returns the verifier answer signed by the mech operator wallet.",
+      "input": {
+        "example": {
+          "address": "0x09B8a527BB6a9F1bee5f5334ACD849011e9067BF",
+          "chain": "base",
+          "tool": "verify-claim"
+        },
+        "format": "JSON bytes, or IPFS multihash of JSON. Fields: address (or contract/counterparty/pointer) 0x..., chain (base|robinhood|arc|elysium|solana, default base). Plain text containing a 0x address is also accepted."
+      },
+      "output": {
+        "example": {
+          "tool": "verify-claim",
+          "requestId": "0x...",
+          "pointer": {
+            "address": "0x09B8a527BB6a9F1bee5f5334ACD849011e9067BF",
+            "contract": null,
+            "counterparty": null,
+            "chain": "base"
+          },
+          "verifierUrl": "https://api.timotheia.com/api/v1/verify?address=0x09B8a527BB6a9F1bee5f5334ACD849011e9067BF&chain=base",
+          "result": {
+            "answer": "official",
+            "official": true,
+            "role": "escrow"
+          },
+          "signer": "0x981bDAA69FE954BbEAeca272A02Cf2144C82FE85",
+          "signature": "0x...",
+          "signedAt": "2026-12-22T00:00:00.000Z"
+        },
+        "format": "JSON bytes: {tool, requestId, pointer, verifierUrl, result, signer, signature, signedAt}. signature is EIP-191 personal_sign by signer over the canonical JSON of {tool, requestId, pointer, verifierUrl, result}."
+      }
+    }
+  },
+  "tools": [
+    "verify-claim"
+  ]
+}
